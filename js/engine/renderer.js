@@ -33,6 +33,11 @@ export class SceneRenderer {
   _bindEvents() {
     this._onResize = () => this._resize();
     window.addEventListener('resize', this._onResize);
+    window.addEventListener('orientationchange', this._onResize);
+    if (typeof ResizeObserver !== 'undefined' && this.canvas.parentElement) {
+      this._resizeObserver = new ResizeObserver(() => this._resize());
+      this._resizeObserver.observe(this.canvas.parentElement);
+    }
 
     this.canvas.addEventListener('click', (e) => {
       if (!this.patientHitboxes.length || !this.onSelectPatient) return;
@@ -53,10 +58,11 @@ export class SceneRenderer {
   _resize() {
     const parent = this.canvas.parentElement;
     if (!parent) return;
+    const width = parent.clientWidth;
+    if (!width) return;
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
-    const width = parent.clientWidth || 800;
     const height = Math.round(width * (LOGICAL_H / LOGICAL_W));
-    this.canvas.style.width = `${width}px`;
+    this.canvas.style.width = '100%';
     this.canvas.style.height = `${height}px`;
     this.canvas.width = Math.round(width * dpr);
     this.canvas.height = Math.round(height * dpr);
@@ -95,6 +101,14 @@ export class SceneRenderer {
     if (this.rafId) {
       cancelAnimationFrame(this.rafId);
       this.rafId = null;
+    }
+    if (this._onResize) {
+      window.removeEventListener('resize', this._onResize);
+      window.removeEventListener('orientationchange', this._onResize);
+    }
+    if (this._resizeObserver) {
+      this._resizeObserver.disconnect();
+      this._resizeObserver = null;
     }
   }
 
