@@ -32,18 +32,23 @@ body {
   color: var(--text-main);
   line-height: 1.5;
   min-height: 100dvh;
+  width: 100%;
+  max-width: 100%;
   overflow-x: hidden;
   -webkit-tap-highlight-color: transparent;
 }
 
 .app-shell {
+  width: 100%;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 12px 16px 32px;
+  padding: 12px max(16px, env(safe-area-inset-right)) max(32px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
 }
 
 .view {
   display: none;
+  width: 100%;
+  max-width: 100%;
 }
 
 .view-active {
@@ -329,12 +334,14 @@ body {
 
 .tier-btn-group {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 6px;
 }
 
 .tier-btn {
+  min-width: 0;
   min-height: 38px;
+  padding: 4px;
   border-radius: 8px;
   border: 2px solid var(--border-soft);
   background: #fff;
@@ -366,7 +373,9 @@ body {
 .filter-tabs {
   display: flex;
   gap: 8px;
+  max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   padding-bottom: 6px;
   margin-bottom: 14px;
 }
@@ -392,7 +401,7 @@ body {
 
 .scenario-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(275px, 100%), 1fr));
   gap: 14px;
 }
 
@@ -493,17 +502,22 @@ body {
   align-items: center;
   gap: 8px;
   flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
 }
 
 .game-title-meta {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-wrap: wrap;
+  min-width: 0;
 }
 
 .game-title-meta h2 {
   font-size: 1.08rem;
   font-weight: 800;
+  overflow-wrap: anywhere;
 }
 
 .status-pill {
@@ -536,13 +550,17 @@ body {
 .patient-strip {
   display: flex;
   gap: 10px;
+  max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   padding-bottom: 4px;
   margin-bottom: 12px;
 }
 
 .patient-card {
   flex: 1 0 240px;
+  min-width: 0;
+  max-width: 100%;
   background: var(--bg-card);
   border-radius: 12px;
   padding: 10px 12px;
@@ -560,6 +578,7 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
   gap: 6px;
   margin-bottom: 6px;
 }
@@ -567,6 +586,8 @@ body {
 .patient-name {
   font-weight: 800;
   font-size: 0.92rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .vitals-grid {
@@ -577,9 +598,11 @@ body {
 }
 
 .vital-item {
+  min-width: 0;
   background: var(--bg-soft);
   padding: 3px 6px;
   border-radius: 6px;
+  overflow-wrap: anywhere;
 }
 
 .vital-item strong {
@@ -595,13 +618,18 @@ body {
 /* 雙欄工作區 */
 .game-workspace {
   display: grid;
-  grid-template-columns: 1.55fr 1fr;
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
   gap: 12px;
   align-items: start;
+  width: 100%;
+  max-width: 100%;
 }
 
 .command-panel,
 .log-panel {
+  min-width: 0;
+  width: 100%;
+  max-width: 100%;
   background: var(--bg-card);
   border-radius: var(--radius-md);
   padding: 14px;
@@ -611,12 +639,14 @@ body {
 
 .emt-tabs {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 8px;
   margin-bottom: 10px;
 }
 
 .emt-tab {
+  min-width: 0;
+  width: 100%;
   min-height: 46px;
   border-radius: 12px;
   border: 2px solid var(--border-soft);
@@ -629,6 +659,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 4px;
 }
 
 .emt-tab.active {
@@ -652,17 +683,23 @@ body {
   align-items: center;
   gap: 10px;
   flex-wrap: wrap;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .skill-cat-tabs {
   display: flex;
   gap: 6px;
+  max-width: 100%;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
   padding-bottom: 6px;
   margin-bottom: 10px;
 }
 
 .skill-cat-tab {
+  flex: 0 0 auto;
   min-height: 34px;
   padding: 4px 11px;
   border-radius: 999px;
@@ -683,11 +720,15 @@ body {
 
 .skill-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(195px, 100%), 1fr));
   gap: 8px;
+  width: 100%;
+  max-width: 100%;
 }
 
 .skill-card {
+  min-width: 0;
+  width: 100%;
   text-align: left;
   background: #fff;
   border: 1.5px solid var(--border-soft);
@@ -699,6 +740,8 @@ body {
   display: flex;
   flex-direction: column;
   gap: 4px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .skill-card:hover:not(.skill-locked) {
@@ -716,17 +759,21 @@ body {
 .skill-card-head {
   display: flex;
   justify-content: space-between;
-  align-items: center;
-  gap: 4px;
+  align-items: flex-start;
+  gap: 6px;
+  min-width: 0;
 }
 
 .skill-name {
+  min-width: 0;
   font-weight: 800;
   font-size: 0.86rem;
   color: var(--text-main);
+  overflow-wrap: anywhere;
 }
 
 .tier-mini {
+  flex-shrink: 0;
   font-size: 0.68rem;
   font-weight: 800;
   padding: 2px 6px;
@@ -783,6 +830,8 @@ body {
   border-radius: 6px;
   font-size: 0.82rem;
   margin-bottom: 6px;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .action-log {
@@ -798,6 +847,8 @@ body {
   padding: 7px 9px;
   border-radius: 8px;
   background: var(--bg-soft);
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 
 .log-entry.log-dispatch {
@@ -878,11 +929,13 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 10px;
+  flex-wrap: wrap;
+  gap: 8px 10px;
   padding: 10px 12px;
   border-radius: 10px;
   background: var(--bg-soft);
   font-size: 0.88rem;
+  overflow-wrap: anywhere;
 }
 
 .eval-row.pass {
@@ -994,7 +1047,7 @@ body {
 
 .triage-btn-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
   margin-top: 12px;
 }
@@ -1021,29 +1074,36 @@ body {
 /* ==================== RWD 平板與手機斷點 ==================== */
 @media (max-width: 960px) {
   .game-workspace {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 @media (max-width: 680px) {
   .app-shell {
-    padding: 8px 10px 24px;
+    padding: 8px max(10px, env(safe-area-inset-right)) max(24px, env(safe-area-inset-bottom)) max(10px, env(safe-area-inset-left));
   }
   .title-card {
     padding: 24px 16px;
     margin-top: 14px;
   }
   .team-slots {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .command-panel,
+  .log-panel {
+    padding: 12px 10px;
   }
   .skill-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .vitals-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
   .patient-card {
-    flex: 0 0 82vw;
+    flex: 0 0 min(280px, 84%);
+  }
+  .patient-card:only-child {
+    flex: 1 1 100%;
   }
   .game-title-meta h2 {
     font-size: 0.95rem;
@@ -1054,5 +1114,17 @@ body {
     gap: 2px;
     padding: 8px 6px;
     font-size: 0.84rem;
+    text-align: center;
+  }
+  .modal-backdrop {
+    padding: 10px;
+  }
+  .modal-card {
+    padding: 16px 14px;
+  }
+  .triage-btn-grid .btn {
+    min-width: 0;
+    padding: 10px 8px;
+    font-size: 0.86rem;
   }
 }
